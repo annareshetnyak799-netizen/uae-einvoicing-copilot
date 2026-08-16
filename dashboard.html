@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validation Dashboard | UAE eInvoicing Copilot</title>
+    <meta
+      name="description"
+      content="Validation workspace demo for UAE eInvoicing Copilot."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell app-shell">
+      <header class="topbar app-topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark">UE</div>
+          <div>
+            <div class="eyebrow">Validation workspace</div>
+            <div class="brand-name">UAE eInvoicing Copilot</div>
+          </div>
+        </div>
+        <nav class="app-nav">
+          <a class="topbar-link" href="./index.html">Back to Landing</a>
+          <a class="topbar-link" href="./issue-detail.html">Open Issue Detail</a>
+        </nav>
+      </header>
+
+      <main class="app-layout">
+        <aside class="app-sidebar">
+          <div class="sidebar-card sidebar-card-strong">
+            <div class="panel-title">Workspace</div>
+            <h1>Validation Dashboard</h1>
+            <p>
+              Finance teams can review batch readiness, route exceptions, and prepare an
+              audit-ready submission package before UAE eInvoicing deadlines.
+            </p>
+          </div>
+
+          <div class="sidebar-card">
+            <div class="panel-title">Current batch</div>
+            <ul class="sidebar-list">
+              <li><span>Source</span><strong>SAP export + CSV enrichment</strong></li>
+              <li><span>Entity</span><strong>Dubai Trading Group LLC</strong></li>
+              <li><span>Records</span><strong>12,480 invoices</strong></li>
+              <li><span>Status</span><strong>Ready for controlled review</strong></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <div class="panel-title">Actions</div>
+            <div class="sidebar-actions">
+              <a class="button button-primary" href="./issue-detail.html">
+                <span class="button-shine"></span>
+                <span>Inspect Blocking Issue</span>
+              </a>
+              <a class="button button-secondary" href="mailto:annareshetnyak799@gmail.com?subject=Pilot%20Request">
+                Request Pilot Access
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <section class="app-main">
+          <div class="dashboard-hero-card">
+            <div class="dashboard-hero-head">
+              <div>
+                <div class="panel-title">Validation overview</div>
+                <div class="showcase-title">Batch readiness and exception routing</div>
+              </div>
+              <div class="status-pill">Submission prep active</div>
+            </div>
+            <div class="dashboard-summary-grid">
+              <div class="metric-block">
+                <span class="metric-label">Readiness score</span>
+                <strong>94%</strong>
+              </div>
+              <div class="metric-block">
+                <span class="metric-label">Blocked invoices</span>
+                <strong>12</strong>
+              </div>
+              <div class="metric-block">
+                <span class="metric-label">Under review</span>
+                <strong>172</strong>
+              </div>
+              <div class="metric-block">
+                <span class="metric-label">Auto-cleared</span>
+                <strong>11,946</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-grid app-grid-main">
+            <section class="dashboard-surface">
+              <div class="surface-head">
+                <div>
+                  <div class="panel-title">Exception routing</div>
+                  <div class="surface-title">Priority queue by issue type</div>
+                </div>
+                <a class="surface-link" href="./issue-detail.html">See issue detail</a>
+              </div>
+
+              <div class="queue-grid">
+                <article class="queue-card">
+                  <div class="queue-number">12</div>
+                  <div class="queue-label">Buyer TRN missing</div>
+                  <div class="queue-owner">Finance Ops</div>
+                </article>
+                <article class="queue-card">
+                  <div class="queue-number">41</div>
+                  <div class="queue-label">VAT category mismatch</div>
+                  <div class="queue-owner">Tax Lead</div>
+                </article>
+                <article class="queue-card">
+                  <div class="queue-number">23</div>
+                  <div class="queue-label">Reference inconsistency</div>
+                  <div class="queue-owner">Shared service team</div>
+                </article>
+              </div>
+
+              <div class="workspace-table">
+                <div class="workspace-row workspace-row-head">
+                  <span>Invoice ID</span>
+                  <span>Customer</span>
+                  <span>Status</span>
+                  <span>Issue</span>
+                  <span>Owner</span>
+                </div>
+                <div class="workspace-row">
+                  <span>INV-20391</span>
+                  <span>Al Noor Retail</span>
+                  <span class="ok">Ready</span>
+                  <span>No blocking issues</span>
+                  <span>Auto-cleared</span>
+                </div>
+                <div class="workspace-row">
+                  <span>INV-20394</span>
+                  <span>Desert Trade LLC</span>
+                  <span class="warn">Blocked</span>
+                  <span>Buyer TRN missing</span>
+                  <span>Finance Ops</span>
+                </div>
+                <div class="workspace-row">
+                  <span>INV-20402</span>
+                  <span>Gulf Medical Supplies</span>
+                  <span class="warn">Review</span>
+                  <span>VAT category mismatch</span>
+                  <span>Tax Lead</span>
+                </div>
+                <div class="workspace-row">
+                  <span>INV-20407</span>
+                  <span>Marina Hospitality</span>
+                  <span class="warn">Review</span>
+                  <span>Source reference mismatch</span>
+                  <span>Shared services</span>
+                </div>
+              </div>
+            </section>
+
+            <aside class="dashboard-side-stack">
+              <section class="dashboard-surface">
+                <div class="panel-title">Submission readiness</div>
+                <div class="mini-bars">
+                  <span style="height: 88%"></span>
+                  <span style="height: 72%"></span>
+                  <span style="height: 58%"></span>
+                  <span style="height: 92%"></span>
+                </div>
+                <ul class="sidebar-list">
+                  <li><span>XML structure</span><strong>Validated</strong></li>
+                  <li><span>Mandatory fields</span><strong>12 blockers</strong></li>
+                  <li><span>Tax logic</span><strong>41 under review</strong></li>
+                </ul>
+              </section>
+
+              <section class="dashboard-surface">
+                <div class="panel-title">Audit activity</div>
+                <ul class="timeline">
+                  <li><span>SAP batch imported</span><strong>09:12</strong></li>
+                  <li><span>Validation run completed</span><strong>09:19</strong></li>
+                  <li><span>Buyer TRN blockers assigned</span><strong>09:27</strong></li>
+                  <li><span>Submission package draft created</span><strong>09:44</strong></li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

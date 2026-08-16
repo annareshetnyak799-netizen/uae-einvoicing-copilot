@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Issue Detail | UAE eInvoicing Copilot</title>
+    <meta
+      name="description"
+      content="Issue detail and readiness audit demo for UAE eInvoicing Copilot."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell app-shell">
+      <header class="topbar app-topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark">UE</div>
+          <div>
+            <div class="eyebrow">Issue resolution</div>
+            <div class="brand-name">UAE eInvoicing Copilot</div>
+          </div>
+        </div>
+        <nav class="app-nav">
+          <a class="topbar-link" href="./index.html">Back to Landing</a>
+          <a class="topbar-link" href="./dashboard.html">Open Dashboard</a>
+        </nav>
+      </header>
+
+      <main class="app-layout app-layout-detail">
+        <section class="app-main">
+          <div class="detail-hero-card">
+            <div>
+              <div class="panel-title">Blocking issue detail</div>
+              <h1>Buyer TRN Missing Before Submission</h1>
+              <p>
+                This invoice cannot be treated as submission-ready because a mandatory buyer tax
+                registration field is missing in the source batch.
+              </p>
+            </div>
+            <div class="detail-status-stack">
+              <span class="detail-chip detail-chip-critical">Pre-submission blocker</span>
+              <span class="detail-chip">Owner: Finance Ops</span>
+              <span class="detail-chip">Source: SAP export</span>
+            </div>
+          </div>
+
+          <div class="app-grid detail-grid">
+            <section class="dashboard-surface">
+              <div class="surface-head">
+                <div>
+                  <div class="panel-title">Plain-language explanation</div>
+                  <div class="surface-title">Why this record is non-compliant</div>
+                </div>
+              </div>
+              <div class="detail-copy-block">
+                <p>
+                  The invoice contains valid commercial data, but the buyer TRN is empty in the
+                  mapped output. Under the target UAE eInvoicing structure, this field is required
+                  for this transaction profile. The record should be held before submission.
+                </p>
+                <ul class="feature-list detail-list">
+                  <li>Mandatory field missing in mapped output</li>
+                  <li>Validation rule triggered before XML packaging</li>
+                  <li>Submission should remain blocked until corrected</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="dashboard-surface">
+              <div class="surface-head">
+                <div>
+                  <div class="panel-title">Recommended next action</div>
+                  <div class="surface-title">Correction workflow</div>
+                </div>
+              </div>
+              <div class="step-ladder">
+                <div class="ladder-step">
+                  <strong>1. Check source master data</strong>
+                  <span>Confirm whether the buyer TRN exists in ERP or customer master records.</span>
+                </div>
+                <div class="ladder-step">
+                  <strong>2. Validate mapping layer</strong>
+                  <span>Review whether the field is present but incorrectly unmapped in export logic.</span>
+                </div>
+                <div class="ladder-step">
+                  <strong>3. Re-run validation</strong>
+                  <span>After correction, reprocess the batch and confirm the blocker is cleared.</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-surface">
+              <div class="surface-head">
+                <div>
+                  <div class="panel-title">Mapped record view</div>
+                  <div class="surface-title">Before correction</div>
+                </div>
+              </div>
+              <div class="kv-grid">
+                <div><span>Invoice ID</span><strong>INV-20394</strong></div>
+                <div><span>Customer</span><strong>Desert Trade LLC</strong></div>
+                <div><span>Invoice date</span><strong>August 15, 2026</strong></div>
+                <div><span>Buyer TRN</span><strong class="text-critical">Missing</strong></div>
+                <div><span>VAT category</span><strong>Standard rated</strong></div>
+                <div><span>Owner</span><strong>Finance Ops</strong></div>
+              </div>
+            </section>
+
+            <aside class="dashboard-side-stack">
+              <section class="dashboard-surface">
+                <div class="panel-title">Readiness impact</div>
+                <div class="panel-stat">Blocked</div>
+                <p class="panel-copy">
+                  This record keeps the batch from reaching full submission-readiness until the
+                  mandatory field is corrected and revalidated.
+                </p>
+              </section>
+
+              <section class="dashboard-surface">
+                <div class="panel-title">Audit trail</div>
+                <ul class="timeline">
+                  <li><span>Imported from SAP</span><strong>09:12</strong></li>
+                  <li><span>Mandatory field check failed</span><strong>09:19</strong></li>
+                  <li><span>Assigned to Finance Ops</span><strong>09:27</strong></li>
+                  <li><span>Awaiting correction</span><strong>09:44</strong></li>
+                </ul>
+              </section>
+
+              <section class="dashboard-surface">
+                <div class="panel-title">Next step</div>
+                <div class="sidebar-actions">
+                  <a class="button button-primary" href="mailto:annareshetnyak799@gmail.com?subject=Readiness%20Audit%20Request">
+                    <span class="button-shine"></span>
+                    <span>Request Readiness Audit</span>
+                  </a>
+                  <a class="button button-secondary" href="./dashboard.html">Back to Dashboard</a>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
